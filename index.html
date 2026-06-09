@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسهم التميز | استيراد وسائل النقل</title>
+    <style>
+        :root {
+            --gold: #D7B06A;
+            --gold-light: #E8CD8E;
+            --gold-dark: #B8943E;
+            --gold-glow: rgba(215,176,106,0.3);
+            --gold-subtle: rgba(215,176,106,0.06);
+            --black: #000;
+            --black-deep: #050505;
+            --black-rich: #0A0A0A;
+            --black-card: #111;
+            --black-hover: #1A1A1A;
+            --white: #FFF;
+            --gray-300: #AAA;
+            --gray-400: #999;
+            --gray-500: #777;
+            --gray-600: #555;
+            --gray-700: #333;
+            --border-subtle: rgba(255,255,255,0.05);
+            --border-gold: rgba(215,176,106,0.2);
+            --border-gold-hover: rgba(215,176,106,0.5);
+            --radius-2xl: 28px;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+            --shadow-lg: 0 24px 64px rgba(0,0,0,0.7);
+            --shadow-gold: 0 12px 40px rgba(215,176,106,0.25);
+            --ease-out: cubic-bezier(0.16,1,0.3,1);
+            --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+            --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+            --font-hero: clamp(3rem,8vw,6.5rem);
+            --font-heading: clamp(2rem,5vw,3.4rem);
+            --font-body: clamp(0.95rem,2vw,1.15rem);
+            --font-sm: 0.82rem;
+            --section-padding: clamp(80px,12vw,130px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:90px}
+        body{
+            font-family:'Cairo','Tajawal','Segoe UI',system-ui,sans-serif;
+            background:var(--black-deep);
+            color:var(--white);
+            line-height:1.8;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            overflow-x:hidden;
+        }
+        ::selection{background:var(--gold);color:#000}
+        ::-webkit-scrollbar{width:4px}
+        ::-webkit-scrollbar-track{background:var(--black)}
+        ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+
+        .noise-overlay{
+            position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.015;
+            background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size:200px 200px;
+        }
+
+        .header{
+            position:fixed;top:0;width:100%;z-index:100;
+            transition:all 0.5s var(--ease-out);padding:0 clamp(16px,3vw,28px);
+        }
+        .header.scrolled{
+            background:rgba(5,5,5,0.97);
+            backdrop-filter:blur(40px) saturate(200%);
+            -webkit-backdrop-filter:blur(40px) saturate(200%);
+            border-bottom:1px solid var(--border-gold);
+            box-shadow:0 4px 40px rgba(0,0,0,0.6);
+        }
+        .header-inner{
+            max-width:1320px;margin:0 auto;display:flex;
+            align-items:center;justify-content:space-between;height:85px;
+        }
+        .logo-link{
+            display:flex;align-items:center;gap:15px;
+            text-decoration:none;z-index:101;transition:transform var(--ease-spring);
+        }
+        .logo-link:hover{transform:scale(1.05)}
+        .logo-frame{
+            width:52px;height:52px;border-radius:var(--radius-lg);
+            background:linear-gradient(135deg,#1a1a1a,#222);
+            padding:2px;position:relative;
+            border:1px solid var(--border-gold);
+            transition:all 0.5s var(--ease-out);
+            display:flex;align-items:center;justify-content:center;
+        }
+        .logo-frame::after{
+            content:'';position:absolute;inset:-4px;border-radius:20px;
+            background:linear-gradient(135deg,var(--gold),transparent,var(--gold));
+            opacity:0;transition:opacity 0.5s;z-index:-1;filter:blur(8px);
+        }
+        .logo-link:hover .logo-frame::after{opacity:0.5}
+        .logo-link:hover .logo-frame{
+            border-color:var(--gold);box-shadow:0 0 40px var(--gold-glow);
+        }
+        .logo-img{
+            width:40px;height:40px;border-radius:10px;
+            object-fit:contain;position:relative;z-index:1;
+        }
+        .logo-text{font-size:1.35rem;font-weight:900;color:#fff;letter-spacing:-0.5px}
+        .logo-text em{font-style:normal;color:var(--gold)}
+        .logo-sub{
+            display:block;font-size:0.55rem;font-weight:600;
+            color:var(--gray-500);letter-spacing:4px;text-transform:uppercase;
+        }
+
+        .nav-links{display:flex;list-style:none;gap:2px;z-index:101}
+        .nav-links a{
+            color:var(--gray-400);text-decoration:none;padding:12px 24px;
+            border-radius:var(--radius-full);font-size:0.9rem;font-weight:600;
+            transition:all var(--ease-smooth);position:relative;
+        }
+        .nav-links a:hover,.nav-links a.active{color:var(--gold);background:var(--gold-subtle)}
+        .nav-indicator{
+            position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+            width:6px;height:6px;background:var(--gold);border-radius:50%;
+            opacity:0;transition:all var(--ease-spring);
+        }
+        .nav-links a.active .nav-indicator,.nav-links a:hover .nav-indicator{opacity:1}
+
+        .menu-btn{
+            display:none;background:none;border:none;cursor:pointer;
+            padding:12px;z-index:101;flex-direction:column;gap:6px;
+        }
+        .menu-btn span{
+            display:block;width:32px;height:2px;background:#fff;
+            border-radius:2px;transition:all var(--ease-spring);
+            transform-origin:center;
+        }
+        .menu-btn.open span:nth-child(1){transform:rotate(45deg) translate(5px,6px)}
+        .menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+        .menu-btn.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px)}
+
+        .hero{
+            min-height:100vh;display:flex;align-items:center;
+            justify-content:center;text-align:center;
+            padding:120px 24px 80px;position:relative;
+            background:var(--black-rich);overflow:hidden;
+            isolation:isolate;
+        }
+        .hero-bg-grid{
+            position:absolute;inset:0;
+            background-image:
+                linear-gradient(rgba(215,176,106,0.03) 1px,transparent 1px),
+                linear-gradient(90deg,rgba(215,176,106,0.03) 1px,transparent 1px);
+            background-size:60px 60px;
+            mask-image:radial-gradient(ellipse at 50% 50%,black 30%,transparent 70%);
+            -webkit-mask-image:radial-gradient(ellipse at 50% 50%,black 30%,transparent 70%);
+        }
+        .hero-orb{
+            position:absolute;border-radius:50%;filter:blur(120px);opacity:0.12;
+            animation:orbFloat 20s ease-in-out infinite;
+        }
+        .hero-orb-1{
+            width:600px;height:600px;
+            background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+            top:-20%;left:10%;animation-delay:0s;
+        }
+        .hero-orb-2{
+            width:500px;height:500px;
+            background:radial-gradient(circle,var(--gold-light) 0%,transparent 70%);
+            bottom:-20%;right:5%;animation-delay:-7s;
+        }
+        @keyframes orbFloat{
+            0%,100%{transform:translate(0,0) scale(1)}
+            33%{transform:translate(40px,-30px) scale(1.1)}
+            66%{transform:translate(-20px,20px) scale(0.9)}
+        }
+        .hero-content{position:relative;z-index:2;max-width:900px}
+        .hero-badge{
+            display:inline-flex;align-items:center;gap:10px;
+            padding:10px 28px;border-radius:var(--radius-full);
+            border:1px solid var(--border-gold);margin-bottom:36px;
+            font-size:0.78rem;letter-spacing:3px;color:var(--gold);
+            background:var(--gold-subtle);
+            animation:badgePulse 3s ease-in-out infinite;
+        }
+        @keyframes badgePulse{
+            0%,100%{box-shadow:0 0 0 0 rgba(215,176,106,0)}
+            50%{box-shadow:0 0 35px 10px rgba(215,176,106,0.12)}
+        }
+        .hero-badge-dot{
+            width:8px;height:8px;background:var(--gold);border-radius:50%;
+            animation:badgeDot 2s ease-in-out infinite;
+        }
+        @keyframes badgeDot{
+            0%,100%{box-shadow:0 0 0 0 rgba(215,176,106,0.8)}
+            50%{box-shadow:0 0 0 12px rgba(215,176,106,0)}
+        }
+        .hero h1{
+            font-size:var(--font-hero);font-weight:900;
+            line-height:1.05;letter-spacing:-3px;margin-bottom:24px;
+        }
+        .hero h1 .gold{
+            color:var(--gold);position:relative;display:inline-block;
+        }
+        .hero h1 .gold::after{
+            content:'';position:absolute;bottom:6px;left:0;right:0;
+            height:5px;background:var(--gold);opacity:0.25;
+            border-radius:3px;filter:blur(6px);
+        }
+        .hero-subtitle{
+            font-size:var(--font-body);color:var(--gray-400);
+            max-width:580px;margin:0 auto 48px;font-weight:400;line-height:1.9;
+        }
+        .btn-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+        .btn{
+            display:inline-flex;align-items:center;gap:10px;
+            padding:18px 40px;border-radius:var(--radius-full);
+            font-weight:700;font-size:0.95rem;text-decoration:none;
+            transition:all var(--ease-spring);border:none;
+            cursor:pointer;letter-spacing:0.3px;position:relative;
+            overflow:hidden;isolation:isolate;
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+            color:#000;box-shadow:0 12px 40px rgba(215,176,106,0.35);
+        }
+        .btn-primary:hover{
+            transform:translateY(-6px) scale(1.04);
+            box-shadow:0 24px 60px rgba(215,176,106,0.55);
+        }
+        .btn-ghost{
+            background:transparent;color:#fff;
+            border:1.5px solid rgba(255,255,255,0.2);
+        }
+        .btn-ghost:hover{
+            border-color:var(--gold);color:var(--gold);
+            background:var(--gold-subtle);transform:translateY(-6px);
+        }
+
+        .scroll-hint{
+            position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+            display:flex;flex-direction:column;align-items:center;gap:12px;
+            animation:scrollBounce 2.5s ease-in-out infinite;
+        }
+        @keyframes scrollBounce{
+            0%,100%{transform:translateX(-50%) translateY(0)}
+            50%{transform:translateX(-50%) translateY(14px)}
+        }
+        .scroll-mouse{
+            width:26px;height:42px;border:2px solid var(--border-gold);
+            border-radius:20px;position:relative;
+        }
+        .scroll-mouse::after{
+            content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);
+            width:4px;height:10px;background:var(--gold);border-radius:4px;
+            animation:scrollWheel 2.5s ease-in-out infinite;
+        }
+        @keyframes scrollWheel{
+            0%{top:6px;opacity:1}
+            100%{top:28px;opacity:0.2}
+        }
+        .scroll-hint small{color:var(--gray-500);font-size:0.7rem;letter-spacing:4px;font-weight:600}
+
+        .section{padding:var(--section-padding) clamp(16px,4vw,30px);position:relative}
+        .section-label{
+            text-align:center;font-size:0.7rem;letter-spacing:6px;
+            color:var(--gold);text-transform:uppercase;margin-bottom:18px;font-weight:700;
+        }
+        .section-heading{
+            text-align:center;font-size:var(--font-heading);
+            font-weight:900;letter-spacing:-1.5px;margin-bottom:70px;line-height:1.2;
+        }
+        .section-heading .hl{color:var(--gold)}
+        .container{max-width:1240px;margin:0 auto}
+
+        .services-grid{
+            display:grid;grid-template-columns:repeat(4,1fr);
+            gap:20px;perspective:1200px;
+        }
+        .svc-card{
+            background:var(--black-card);border:1px solid var(--border-subtle);
+            border-radius:var(--radius-2xl);padding:48px 28px 40px;
+            text-align:center;transition:all 0.5s var(--ease-out);
+            position:relative;overflow:hidden;cursor:default;
+            transform-style:preserve-3d;
+        }
+        .svc-card::before{
+            content:'';position:absolute;inset:0;
+            background:radial-gradient(circle at 50% -20%,rgba(215,176,106,0.18),transparent 60%);
+            opacity:0;transition:opacity 0.6s ease;
+        }
+        .svc-card:hover{
+            border-color:var(--border-gold-hover);
+            transform:translateY(-14px);box-shadow:var(--shadow-lg);
+        }
+        .svc-card:hover::before{opacity:1}
+        .svc-icon-wrap{
+            display:inline-flex;align-items:center;justify-content:center;
+            width:80px;height:80px;border-radius:50%;
+            background:var(--gold-subtle);margin-bottom:22px;
+            transition:all var(--ease-spring);position:relative;z-index:2;
+            border:1px solid var(--border-gold);
+        }
+        .svc-card:hover .svc-icon-wrap{
+            background:rgba(215,176,106,0.15);
+            transform:scale(1.15);border-color:var(--gold);
+            box-shadow:0 0 40px var(--gold-glow);
+        }
+        .svc-icon{font-size:2.4rem;transition:transform var(--ease-spring)}
+        .svc-card:hover .svc-icon{transform:rotate(-10deg) scale(1.1)}
+        .svc-card h3{font-size:1rem;font-weight:700;position:relative;z-index:2}
+        .svc-card p{font-size:0.8rem;color:var(--gray-500);margin-top:8px;position:relative;z-index:2}
+
+        .prod-section{margin-bottom:90px}
+        .prod-header{
+            display:flex;align-items:center;gap:16px;margin-bottom:38px;
+        }
+        .prod-dot{
+            width:14px;height:14px;background:var(--gold);border-radius:50%;
+            flex-shrink:0;animation:prodDotPulse 2s ease-in-out infinite;
+            box-shadow:0 0 12px var(--gold-glow);
+        }
+        @keyframes prodDotPulse{
+            0%,100%{transform:scale(1)}
+            50%{transform:scale(1.6);box-shadow:0 0 24px var(--gold-glow)}
+        }
+        .prod-header h3{font-size:1.7rem;font-weight:800;letter-spacing:-0.5px}
+
+        .bikes-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+            gap:26px;
+        }
+        .bike-card{
+            background:var(--black-card);border:1px solid var(--border-subtle);
+            border-radius:var(--radius-2xl);overflow:hidden;
+            transition:all 0.5s var(--ease-out);position:relative;
+        }
+        .bike-card:hover{
+            border-color:var(--border-gold-hover);
+            transform:translateY(-10px);box-shadow:var(--shadow-lg);
+        }
+        .bike-top-bar{
+            padding:22px 24px 0;display:flex;align-items:center;
+            justify-content:space-between;
+        }
+        .bike-top-bar h4{font-size:1.15rem;font-weight:700}
+        .bike-count-badge{
+            font-size:0.7rem;background:var(--gold-subtle);
+            color:var(--gold);padding:6px 14px;border-radius:var(--radius-full);
+            border:1px solid var(--border-gold);font-weight:600;
+        }
+        .bike-slider-wrap{
+            position:relative;margin:18px 22px;border-radius:var(--radius-xl);
+            overflow:hidden;background:var(--black-hover);
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,0.03);
+        }
+        .bike-slider-wrap img{
+            width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+            transition:all 0.7s ease;
+        }
+        .bike-card:hover .bike-slider-wrap img{transform:scale(1.1)}
+        .slider-arrow{
+            position:absolute;top:50%;transform:translateY(-50%);
+            width:42px;height:42px;border-radius:50%;
+            background:rgba(0,0,0,0.85);border:1px solid rgba(255,255,255,0.12);
+            color:#fff;cursor:pointer;font-size:1rem;
+            display:flex;align-items:center;justify-content:center;
+            transition:all var(--ease-spring);z-index:5;
+            backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        }
+        .slider-arrow:hover{
+            background:var(--gold);color:#000;border-color:var(--gold);
+            transform:translateY(-50%) scale(1.2);
+        }
+        .slider-arrow.prev{right:12px}
+        .slider-arrow.next{left:12px}
+        .slider-progress{
+            display:flex;justify-content:center;gap:6px;padding:8px 22px 0;
+        }
+        .progress-dot{
+            width:8px;height:8px;border-radius:50%;
+            background:var(--gray-700);transition:all var(--ease-smooth);
+            cursor:pointer;
+        }
+        .progress-dot.active{background:var(--gold);box-shadow:0 0 10px var(--gold-glow);width:24px;border-radius:10px}
+        .bike-color-info{
+            text-align:center;padding:10px 22px 22px;
+            font-size:0.85rem;color:var(--gray-400);
+        }
+        .bike-color-info strong{color:var(--gold);font-weight:700}
+
+        .gallery-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+            gap:18px;
+        }
+        .gallery-card{
+            position:relative;border-radius:var(--radius-xl);
+            overflow:hidden;cursor:pointer;aspect-ratio:1;
+            background:var(--black-card);border:1px solid var(--border-subtle);
+            transition:all 0.5s var(--ease-out);
+        }
+        .gallery-card:hover{
+            border-color:var(--border-gold-hover);
+            box-shadow:var(--shadow-md);
+        }
+        .gallery-card img{
+            width:100%;height:100%;object-fit:cover;display:block;
+            transition:transform 0.7s ease,filter 0.7s ease;
+        }
+        .gallery-card:hover img{transform:scale(1.15);filter:brightness(1.15)}
+        .gallery-shine{
+            position:absolute;inset:0;
+            background:linear-gradient(135deg,rgba(215,176,106,0.25) 0%,transparent 50%,rgba(215,176,106,0.1) 100%);
+            opacity:0;transition:opacity 0.5s ease;pointer-events:none;
+        }
+        .gallery-card:hover .gallery-shine{opacity:1}
+        .gallery-zoom{
+            position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
+            font-size:2.5rem;transition:transform var(--ease-spring);
+            pointer-events:none;z-index:2;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+        .gallery-card:hover .gallery-zoom{transform:translate(-50%,-50%) scale(1)}
+
+        .contact-grid{
+            display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+            perspective:1200px;
+        }
+        .ctc-card{
+            background:var(--black-card);border:1px solid var(--border-subtle);
+            border-radius:var(--radius-2xl);padding:42px 24px;text-align:center;
+            text-decoration:none;color:#fff;transition:all 0.5s var(--ease-out);
+            display:block;position:relative;overflow:hidden;
+            transform-style:preserve-3d;
+        }
+        .ctc-card::after{
+            content:'';position:absolute;top:-80%;left:-80%;
+            width:260%;height:260%;
+            background:radial-gradient(circle,rgba(215,176,106,0.14) 0%,transparent 55%);
+            opacity:0;transition:opacity 0.7s ease;
+        }
+        .ctc-card:hover{
+            border-color:var(--gold);
+            transform:translateY(-14px) rotateX(3deg);
+            box-shadow:0 35px 80px rgba(0,0,0,0.8);
+        }
+        .ctc-card:hover::after{opacity:1}
+        .ctc-icon-circle{
+            display:inline-flex;align-items:center;justify-content:center;
+            width:72px;height:72px;border-radius:50%;
+            background:var(--gold-subtle);margin-bottom:18px;
+            transition:all var(--ease-spring);position:relative;z-index:2;
+            border:1px solid var(--border-gold);font-size:2.2rem;
+        }
+        .ctc-card:hover .ctc-icon-circle{
+            background:rgba(215,176,106,0.2);
+            transform:scale(1.2) translateY(-8px);
+            box-shadow:0 0 50px var(--gold-glow);border-color:var(--gold);
+        }
+        .ctc-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;position:relative;z-index:2}
+        .ctc-value{
+            color:var(--gold);font-weight:700;font-size:0.9rem;
+            position:relative;z-index:2;direction:ltr;
+            word-break:break-all;
+        }
+        .ctc-hint{color:var(--gray-500);font-size:0.78rem;margin-top:6px;position:relative;z-index:2}
+
+        .footer{
+            text-align:center;padding:36px 20px;color:var(--gray-600);
+            font-size:0.84rem;border-top:1px solid var(--border-subtle);
+            position:relative;
+        }
+        .footer em{font-style:normal;color:var(--gold);font-weight:700}
+        .footer-links{
+            display:flex;justify-content:center;gap:32px;margin-top:16px;flex-wrap:wrap;
+        }
+        .footer-links a{
+            color:var(--gray-500);text-decoration:none;font-size:0.82rem;
+            transition:color var(--ease-smooth);font-weight:500;
+        }
+        .footer-links a:hover{color:var(--gold)}
+
+        .reveal{
+            opacity:0;transform:translateY(70px);
+            transition:opacity 0.9s var(--ease-out),transform 0.9s var(--ease-out);
+        }
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-d1{transition-delay:0.08s}
+        .reveal-d2{transition-delay:0.16s}
+        .reveal-d3{transition-delay:0.24s}
+        .reveal-d4{transition-delay:0.32s}
+
+        @media(max-width:1024px){
+            .services-grid{grid-template-columns:repeat(2,1fr)}
+            .contact-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media(max-width:768px){
+            .menu-btn{display:flex}
+            .nav-links{
+                position:fixed;top:0;right:-100%;width:300px;height:100vh;
+                background:rgba(5,5,5,0.99);flex-direction:column;
+                padding:110px 30px 40px;gap:0;
+                transition:right 0.5s var(--ease-out);
+                backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px);
+                border-left:1px solid var(--border-gold);
+            }
+            .nav-links.open{right:0}
+            .nav-links a{padding:16px 20px;font-size:1.05rem}
+            .services-grid{grid-template-columns:1fr 1fr;gap:14px}
+            .svc-card{padding:32px 16px 28px}
+            .svc-icon-wrap{width:60px;height:60px}
+            .svc-icon{font-size:1.8rem}
+            .svc-card h3{font-size:0.85rem}
+            .contact-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+            .ctc-card{padding:32px 18px}
+            .ctc-icon-circle{width:60px;height:60px;font-size:1.8rem}
+            .bikes-grid{grid-template-columns:1fr}
+            .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+            .btn{padding:16px 30px;font-size:0.9rem}
+            .hero h1{letter-spacing:-1px}
+            .section-heading{font-size:1.8rem}
+            .prod-header h3{font-size:1.3rem}
+        }
+        @media(max-width:480px){
+            .services-grid{gap:10px}
+            .svc-card{padding:24px 10px 20px}
+            .svc-icon-wrap{width:50px;height:50px}
+            .svc-icon{font-size:1.5rem}
+            .svc-card h3{font-size:0.75rem}
+            .contact-grid{grid-template-columns:1fr 1fr;gap:10px}
+            .ctc-card{padding:24px 12px}
+            .ctc-icon-circle{width:50px;height:50px;font-size:1.5rem}
+            .ctc-card h3{font-size:0.9rem}
+            .ctc-value{font-size:0.75rem}
+            .gallery-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+            .slider-arrow{width:34px;height:34px;font-size:0.8rem}
+            .btn-group{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#home" class="logo-link">
+                <div class="logo-frame">
+                    <img src="lo1.jpeg" alt="أسهم التميز" class="logo-img" id="logoImg">
+                </div>
+                <div>
+                    <span class="logo-text">أسهم <em>التميز</em></span>
+                    <span class="logo-sub">Al-Tamayoz Arrows</span>
+                </div>
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية<span class="nav-indicator"></span></a></li>
+                <li><a href="#services">خدماتنا<span class="nav-indicator"></span></a></li>
+                <li><a href="#products">المنتجات<span class="nav-indicator"></span></a></li>
+                <li><a href="#contact">تواصل<span class="nav-indicator"></span></a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span class="hero-badge-dot"></span> استيراد وسائل النقل وملحقاتها
+            </div>
+            <h1 class="reveal">أسهم <span class="gold">التميز</span></h1>
+            <p class="hero-subtitle reveal">
+                بوابتك المعتمدة إلى عالم الدراجات النارية وزيوتها وقطع غيارها
+                — نجمع لك الأفضل من مصادر عالمية موثوقة تحت سقف واحد في ليبيا
+            </p>
+            <div class="btn-group reveal">
+                <a href="#products" class="btn btn-primary">🛵 تصفح منتجاتنا</a>
+                <a href="#contact" class="btn btn-ghost">📞 تواصل معنا</a>
+            </div>
+        </div>
+        <div class="scroll-hint reveal">
+            <div class="scroll-mouse"></div>
+            <small>اسحب</small>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-label reveal">ماذا نقدم</div>
+            <div class="section-heading reveal">خد<span class="hl">مات</span>نا</div>
+            <div class="services-grid">
+                <div class="svc-card reveal reveal-d1">
+                    <div class="svc-icon-wrap"><span class="svc-icon">🏍️</span></div>
+                    <h3>شراء وبيع الدراجات</h3>
+                    <p>أحدث الموديلات العالمية</p>
+                </div>
+                <div class="svc-card reveal reveal-d2">
+                    <div class="svc-icon-wrap"><span class="svc-icon">🔩</span></div>
+                    <h3>قطع الغيار</h3>
+                    <p>أصلية 100%</p>
+                </div>
+                <div class="svc-card reveal reveal-d3">
+                    <div class="svc-icon-wrap"><span class="svc-icon">✨</span></div>
+                    <h3>الكماليات والإكسسوارات</h3>
+                    <p>تشكيلة راقية</p>
+                </div>
+                <div class="svc-card reveal reveal-d4">
+                    <div class="svc-icon-wrap"><span class="svc-icon">🛢️</span></div>
+                    <h3>الزيوت</h3>
+                    <p>جودة يابانية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-label reveal">تشكيلتنا</div>
+            <div class="section-heading reveal">منت<span class="hl">جات</span>نا</div>
+
+            <div class="prod-section reveal">
+                <div class="prod-header"><div class="prod-dot"></div><h3>الدراجات النارية</h3></div>
+                <div class="bikes-grid" id="bikesGrid"></div>
+            </div>
+
+            <div class="prod-section reveal">
+                <div class="prod-header"><div class="prod-dot"></div><h3>OIL YAMAHA</h3></div>
+                <div class="gallery-grid" id="oilGallery"></div>
+            </div>
+
+            <div class="prod-section reveal">
+                <div class="prod-header"><div class="prod-dot"></div><h3>الكماليات وقطع الغيار</h3></div>
+                <div class="gallery-grid" id="partsGallery"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-label reveal">تواصل</div>
+            <div class="section-heading reveal">مع<span class="hl">نا</span></div>
+            <div class="contact-grid reveal">
+                <a href="#" class="ctc-card" id="waCard">
+                    <div class="ctc-icon-circle">💬</div>
+                    <h3>واتساب</h3>
+                    <div class="ctc-value" id="waNum"></div>
+                    <p class="ctc-hint">رد سريع ومباشر</p>
+                </a>
+                <a href="#" class="ctc-card" id="callCard">
+                    <div class="ctc-icon-circle">📞</div>
+                    <h3>هاتف</h3>
+                    <div class="ctc-value" id="callNum"></div>
+                    <p class="ctc-hint">انقر للاتصال فوراً</p>
+                </a>
+                <a href="#" class="ctc-card" id="emailCard">
+                    <div class="ctc-icon-circle">📧</div>
+                    <h3>البريد الإلكتروني</h3>
+                    <div class="ctc-value" id="emailVal"></div>
+                    <p class="ctc-hint">راسلنا في أي وقت</p>
+                </a>
+                <a href="#" class="ctc-card" id="fbCard" target="_blank">
+                    <div class="ctc-icon-circle">🌐</div>
+                    <h3>فيسبوك</h3>
+                    <div class="ctc-value">صفحتنا الرسمية</div>
+                    <p class="ctc-hint">آخر المستجدات</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 <em>أسهم التميز</em> — جميع الحقوق محفوظة  |  ليبيا 🇱🇾</p>
+        <div class="footer-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#services">الخدمات</a>
+            <a href="#products">المنتجات</a>
+            <a href="#contact">التواصل</a>
+        </div>
+    </footer>
+
+    <script>
+        // ═══════════════════ كل الصور في مجلد واحد ═══════════════════
+
+        // الدراجات — كل صورة في نفس مجلد الـ HTML
+        const motorcycles = [
+            { name:'YAMAHA ZR125', images:['zr1.jpeg','zr2.jpeg','zr3.jpeg','zr4.jpeg'], colors:['سماوي','احمر','ابيض','اصفر'] },
+            { name:'YAMAHA XMAX 300', images:['x1.jpeg','x2.jpeg','x3.jpeg','x4.jpeg'], colors:['ازرق','أسود','رمادي','اسود'] },
+            { name:'HONDA ADV 160', images:['ad1.jpeg','ad2.jpeg','ad3.jpeg','ad4.jpeg'], colors:['أسود','اخضر','احمر و رمادي','رمادي'] },
+            { name:'YAMAHA GEAR 125', images:['ge1.jpeg','ge2.jpeg','ge3.jpeg','ge4.jpeg','ge5.jpeg','ge6.jpeg'], colors:['احمر في الأسود','اسود في الأحمر','بنفسجي','بيج','ابيض','ازرق'] },
+            { name:'YAMAHA MIO 125', images:['mo1.jpeg','mo2.jpeg','mo3.jpeg'], colors:['اسود','وردي','ازرق'] },
+            { name:'YAMAHA AEROX 155', images:['ae1.jpeg','ae2.jpeg','ae3.jpeg','ae4.jpeg'], colors:['ازرق في الأحمر','اصفر في الأخضر','اصفر في رمادي','احمر'] }
+        ];
+
+        // الزيوت — كل صورة في نفس مجلد الـ HTML
+        const oilImages = ['oi1.jpeg','oi2.jpeg','oi3.jpeg','oi4.jpeg'];
+
+        // قطع الغيار — كل صورة في نفس مجلد الـ HTML
+        const partsImages = [
+            'pr1.jpeg','pr2.jpeg','pr3.jpeg','pr4.jpeg','pr5.jpeg',
+            'pr6.jpeg','pr7.jpeg','pr8.jpeg','pr9.jpeg','pr10.jpeg',
+            'pr11.jpeg','pr12.jpeg','pr13.jpeg'
+        ];
+
+        // ⚙️ بيانات التواصل الليبية
+        const contactData = {
+            whatsapp:'218923319585',
+            phone:'0923319585',
+            email:'info@altamayoz.ly',
+            facebook:'https://www.facebook.com/share/1HTqy1yDwp/?mibextid=wwXIfr'
+        };
+
+        // ═══════════════════ التهيئة ═══════════════════
+        document.addEventListener('DOMContentLoaded',()=>{
+            buildMotorcycles();
+            buildGallery('oilGallery',oilImages);
+            buildGallery('partsGallery',partsImages);
+            setupContact();
+            initReveal();
+            initHeaderScroll();
+            initMobileMenu();
+            initActiveNav();
+            initTiltEffect();
+            initImageFallback();
+        });
+
+        function buildMotorcycles(){
+            const grid=document.getElementById('bikesGrid');grid.innerHTML='';
+            motorcycles.forEach((bike,i)=>{
+                const id=`bike-${i}`;
+                const card=document.createElement('div');
+                card.className='bike-card reveal';
+                const dots=bike.images.map((_,di)=>`<span class="progress-dot${di===0?' active':''}" data-index="${di}"></span>`).join('');
+                card.innerHTML=`
+                    <div class="bike-top-bar">
+                        <h4>${bike.name}</h4>
+                        <span class="bike-count-badge">${bike.images.length} موديل</span>
+                    </div>
+                    <div class="bike-slider-wrap" id="${id}-wrap">
+                        <img src="${bike.images[0]}" alt="${bike.name}" id="${id}-img">
+                        <button class="slider-arrow prev" data-bike="${id}" data-dir="prev">◀</button>
+                        <button class="slider-arrow next" data-bike="${id}" data-dir="next">▶</button>
+                    </div>
+                    <div class="slider-progress" id="${id}-dots">${dots}</div>
+                    <div class="bike-color-info">اللون: <strong id="${id}-color">${bike.colors[0]}</strong></div>
+                `;
+                card._bikeData={images:bike.images,colors:bike.colors,currentIndex:0};
+                grid.appendChild(card);
+            });
+
+            document.querySelectorAll('.slider-arrow').forEach(btn=>{
+                btn.addEventListener('click',function(e){
+                    e.preventDefault();e.stopPropagation();
+                    const card=this.closest('.bike-card');
+                    const data=card._bikeData;
+                    const oldIdx=data.currentIndex;
+                    data.currentIndex=this.dataset.dir==='next'?(data.currentIndex+1)%data.images.length:(data.currentIndex-1+data.images.length)%data.images.length;
+                    const id=this.dataset.bike;
+                    updateBikeSlider(id,data,oldIdx);
+                });
+            });
+
+            document.querySelectorAll('.progress-dot').forEach(dot=>{
+                dot.addEventListener('click',function(){
+                    const card=this.closest('.bike-card');
+                    const data=card._bikeData;
+                    const newIdx=parseInt(this.dataset.index);
+                    if(newIdx===data.currentIndex)return;
+                    const oldIdx=data.currentIndex;
+                    data.currentIndex=newIdx;
+                    const id=card.querySelector('.slider-arrow').dataset.bike;
+                    updateBikeSlider(id,data,oldIdx);
+                });
+            });
+        }
+
+        function updateBikeSlider(id,data,oldIdx){
+            const img=document.getElementById(`${id}-img`);
+            img.style.opacity='0.25';img.style.transform='scale(1.08)';
+            setTimeout(()=>{
+                img.src=data.images[data.currentIndex];
+                img.style.opacity='1';img.style.transform='scale(1)';
+            },180);
+            document.getElementById(`${id}-color`).textContent=data.colors[data.currentIndex];
+            const dotsContainer=document.getElementById(`${id}-dots`);
+            if(dotsContainer){
+                const dots=dotsContainer.querySelectorAll('.progress-dot');
+                dots[oldIdx].classList.remove('active');
+                dots[data.currentIndex].classList.add('active');
+            }
+        }
+
+        function buildGallery(gridId,images){
+            const grid=document.getElementById(gridId);grid.innerHTML='';
+            images.forEach(img=>{
+                const item=document.createElement('div');
+                item.className='gallery-card reveal';
+                item.innerHTML=`
+                    <img src="${img}" alt="منتج" loading="lazy">
+                    <div class="gallery-shine"></div>
+                    <div class="gallery-zoom">🔍</div>
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        function setupContact(){
+            document.getElementById('waCard').href=`https://wa.me/${contactData.whatsapp}`;
+            document.getElementById('waNum').textContent=`+${contactData.whatsapp}`;
+            document.getElementById('callCard').href=`tel:${contactData.phone}`;
+            document.getElementById('callNum').textContent=contactData.phone;
+            document.getElementById('emailCard').href=`mailto:${contactData.email}`;
+            document.getElementById('emailVal').textContent=contactData.email;
+            document.getElementById('fbCard').href=contactData.facebook;
+        }
+
+        function initReveal(){
+            const observer=new IntersectionObserver((entries)=>{
+                entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});
+            },{threshold:0.06,rootMargin:'0px 0px -50px 0px'});
+            document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+            setTimeout(()=>{
+                document.querySelectorAll('.reveal').forEach(el=>{
+                    if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('visible');
+                });
+            },250);
+        }
+
+        function initHeaderScroll(){
+            const header=document.getElementById('header');
+            window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>50),{passive:true});
+        }
+
+        function initMobileMenu(){
+            const btn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+            btn.addEventListener('click',()=>{btn.classList.toggle('open');nav.classList.toggle('open');});
+            nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{btn.classList.remove('open');nav.classList.remove('open');}));
+            document.addEventListener('click',e=>{
+                if(!nav.contains(e.target)&&!btn.contains(e.target)&&nav.classList.contains('open')){
+                    btn.classList.remove('open');nav.classList.remove('open');
+                }
+            });
+        }
+
+        function initActiveNav(){
+            const sections=document.querySelectorAll('section[id]'),links=document.querySelectorAll('.nav-links a');
+            window.addEventListener('scroll',()=>{
+                let current='';
+                sections.forEach(s=>{if(window.scrollY>=s.offsetTop-160)current=s.id;});
+                links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${current}`));
+            },{passive:true});
+        }
+
+        function initTiltEffect(){
+            if(window.innerWidth<=768)return;
+            document.querySelectorAll('.svc-card,.ctc-card').forEach(card=>{
+                card.addEventListener('mousemove',function(e){
+                    const rect=card.getBoundingClientRect();
+                    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+                    const cx=rect.width/2,cy=rect.height/2;
+                    const rotX=((y-cy)/cy)*-5,rotY=((x-cx)/cx)*5;
+                    card.style.transform=`perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-14px)`;
+                });
+                card.addEventListener('mouseleave',function(){
+                    card.style.transform='perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+                });
+            });
+        }
+
+        function initImageFallback(){
+            document.querySelectorAll('img').forEach(img=>{
+                img.addEventListener('error',function(){
+                    this.src=`data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" fill="%23111"><rect width="400" height="300"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" fill="%23555" font-size="16">صورة قريباً</text></svg>`;
+                });
+            });
+        }
+    </script>
+</body>
+</html>
